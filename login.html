@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giriş Yap • 2 Sayfalık Kur'an-ı Kerim Okuma Takibi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #FDFBF7; }
+        .islamic-pattern {
+            background-color: #064E3B;
+            background-image: radial-gradient(rgba(217, 119, 6, 0.18) 1px, transparent 1px),
+                              radial-gradient(rgba(255, 255, 255, 0.06) 1px, #064E3B 1px);
+            background-size: 28px 28px;
+            background-position: 0 0, 14px 14px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased text-slate-800">
+
+    <header class="islamic-pattern text-white border-b-4 border-amber-500 py-5 px-4">
+        <div class="max-w-md mx-auto flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-300">
+                <i class="fa-solid fa-book-quran text-lg"></i>
+            </div>
+            <div>
+                <h1 class="text-base sm:text-lg font-extrabold tracking-tight">2 Sayfalık Kur'an Okuma Takibi</h1>
+                <p class="text-xs text-emerald-200">İçerik Yönetim & Okuyucu Giriş Ekranı</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 flex items-center justify-center px-4 py-10">
+        <div class="w-full max-w-md bg-white rounded-3xl shadow-xl border border-stone-200 overflow-hidden">
+            <div class="p-6 sm:p-8">
+                <div class="text-center mb-6">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold mb-2">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>GÜVENLİ ERİŞİM</span>
+                    </span>
+                    <h2 class="text-2xl font-extrabold text-slate-900">Hesabınıza Giriş Yapın</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                        Okuma çizelgenize erişmek için kullanıcı adınız ve şifrenizle giriş yapın.
+                    </p>
+                </div>
+
+                <div id="errorAlert" class="hidden mb-4 p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs sm:text-sm font-semibold flex items-start gap-2.5">
+                    <i class="fa-solid fa-circle-exclamation text-rose-600 mt-0.5"></i>
+                    <span id="errorAlertText">Kullanıcı adı veya şifre hatalı.</span>
+                </div>
+
+                <form id="loginForm" class="space-y-4">
+                    <div>
+                        <label for="usernameInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                            Kullanıcı Adı
+                        </label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                                <i class="fa-solid fa-user"></i>
+                            </span>
+                            <input type="text" id="usernameInput" required autocomplete="username" placeholder="ör. ugur.kartalci"
+                                class="w-full pl-10 pr-4 py-3 rounded-xl bg-stone-50 border-2 border-stone-200 focus:border-emerald-700 focus:bg-white text-sm font-semibold text-slate-900 outline-none transition">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="passwordInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                            Şifre
+                        </label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                                <i class="fa-solid fa-lock"></i>
+                            </span>
+                            <input type="password" id="passwordInput" required autocomplete="current-password" placeholder="••••••••"
+                                class="w-full pl-10 pr-11 py-3 rounded-xl bg-stone-50 border-2 border-stone-200 focus:border-emerald-700 focus:bg-white text-sm font-semibold text-slate-900 outline-none transition">
+                            <button type="button" id="togglePassBtn" aria-label="Şifreyi Göster"
+                                class="absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-400 hover:text-slate-700">
+                                <i id="togglePassIcon" class="fa-regular fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="loginSubmitBtn"
+                        class="w-full py-3.5 px-6 rounded-2xl bg-emerald-800 hover:bg-emerald-700 text-white font-bold text-sm sm:text-base shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-right-to-bracket"></i>
+                        <span id="loginSubmitText">Giriş Yap</span>
+                    </button>
+                </form>
+
+                <div class="mt-6 pt-5 border-t border-stone-100 text-xs text-slate-500 space-y-1">
+                    <p><strong class="text-slate-700">Admin Hesabı (ID: 10):</strong> <code class="bg-stone-100 px-1.5 py-0.5 rounded">ugur.kartalci</code></p>
+                    <p><strong class="text-slate-700">Varsayılan Ortak Şifre:</strong> <code class="bg-stone-100 px-1.5 py-0.5 rounded">Hatim2027!</code></p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="py-4 px-4 text-center text-xs text-slate-400">
+        2 Sayfalık Kur'an-ı Kerim Okuma Takibi • Firestore Kimlik Doğrulama
+    </footer>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getFirestore, collection, getDocs, query, where } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const FIREBASE_CONFIG = {
+            apiKey: "AIzaSyBWfQaK0gjNBUmnsZ81zhO67Yd6nBuGEXw",
+            authDomain: "kurantakip27.firebaseapp.com",
+            projectId: "kurantakip27",
+            storageBucket: "kurantakip27.firebasestorage.app",
+            messagingSenderId: "753973608712",
+            appId: "1:753973608712:web:e52c124d5e7895ecd26cbd"
+        };
+
+        const app = initializeApp(FIREBASE_CONFIG);
+        const db = getFirestore(app);
+
+        // Zaten giriş yapılmışsa doğrudan index.html'e yönlendir
+        const existingSession = sessionStorage.getItem("kuran_auth_user");
+        if (existingSession) {
+            window.location.replace("index.html");
+        }
+
+        const loginForm = document.getElementById("loginForm");
+        const errorAlert = document.getElementById("errorAlert");
+        const errorAlertText = document.getElementById("errorAlertText");
+        const loginSubmitBtn = document.getElementById("loginSubmitBtn");
+        const loginSubmitText = document.getElementById("loginSubmitText");
+
+        function showError(msg) {
+            errorAlertText.textContent = msg;
+            errorAlert.classList.remove("hidden");
+        }
+
+        document.getElementById("togglePassBtn").addEventListener("click", () => {
+            const input = document.getElementById("passwordInput");
+            const icon = document.getElementById("togglePassIcon");
+            const isPass = input.type === "password";
+            input.type = isPass ? "text" : "password";
+            icon.className = isPass ? "fa-regular fa-eye-slash" : "fa-regular fa-eye";
+        });
+
+        loginForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            errorAlert.classList.add("hidden");
+
+            const username = document.getElementById("usernameInput").value.trim().toLowerCase();
+            const password = document.getElementById("passwordInput").value;
+
+            if (!username || !password) {
+                showError("Lütfen kullanıcı adı ve şifrenizi girin.");
+                return;
+            }
+
+            loginSubmitBtn.disabled = true;
+            loginSubmitText.textContent = "Doğrulanıyor...";
+
+            try {
+                const q = query(collection(db, "kullanicilar"), where("username", "==", username));
+                const snap = await getDocs(q);
+
+                let matchedUser = null;
+                snap.forEach((docSnap) => {
+                    const data = docSnap.data();
+                    if (data.active !== false && String(data.password) === password) {
+                        matchedUser = {
+                            docId: docSnap.id,
+                            readerId: Number(data.readerId ?? docSnap.id),
+                            name: data.name || username.toUpperCase(),
+                            username: data.username,
+                            role: (Number(data.readerId) === 10 || data.role === "admin") ? "admin" : "user"
+                        };
+                    }
+                });
+
+                // Firestore'da henüz kullanıcı kaydı yoksa admin yedeği ile kontrol
+                if (!matchedUser && snap.empty && username === "ugur.kartalci" && password === "Hatim2027!") {
+                    matchedUser = {
+                        docId: "10",
+                        readerId: 10,
+                        name: "UĞUR KARTALCI",
+                        username: "ugur.kartalci",
+                        role: "admin"
+                    };
+                }
+
+                if (!matchedUser) {
+                    showError("Kullanıcı adı veya şifre hatalı.");
+                    loginSubmitBtn.disabled = false;
+                    loginSubmitText.textContent = "Giriş Yap";
+                    return;
+                }
+
+                sessionStorage.setItem("kuran_auth_user", JSON.stringify(matchedUser));
+                window.location.replace("index.html");
+            } catch (err) {
+                console.error("Giriş doğrulama hatası:", err);
+                showError("Firestore bağlantısı kurulamadı veya okuma izni reddedildi.");
+                loginSubmitBtn.disabled = false;
+                loginSubmitText.textContent = "Giriş Yap";
+            }
+        });
+    </script>
+</body>
+</html>
