@@ -9,6 +9,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Türkçe karakter destekli PDF oluşturma için pdfMake -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/vfs_fonts.js"></script>
     <script>
         tailwind.config = {
             theme: {
@@ -196,6 +199,43 @@
             </div>
         </section>
 
+        <!-- Seçilen Tarihler Arası PDF Çizelge İndirme Bölümü -->
+        <section class="bg-white rounded-3xl shadow-sm border border-stone-200 p-5 sm:p-8">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-stone-100">
+                <div>
+                    <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">
+                        <i class="fa-solid fa-file-pdf text-rose-600 mr-2"></i>Tarih Aralığı Okuma Çizelgesi İndir (PDF)
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                        Belirlediğiniz iki tarih arasında okuyacağınız sayfaları tablo halinde PDF olarak cihazınıza indirin.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-end mt-5">
+                <div class="sm:col-span-4">
+                    <label for="pdfStartDate" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                        Başlangıç Tarihi
+                    </label>
+                    <input type="date" id="pdfStartDate" class="w-full bg-stone-50 border-2 border-stone-200 focus:border-emerald-700 focus:bg-white rounded-xl px-3.5 py-2.5 text-sm font-bold text-slate-900 outline-none transition">
+                </div>
+
+                <div class="sm:col-span-4">
+                    <label for="pdfEndDate" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                        Bitiş Tarihi
+                    </label>
+                    <input type="date" id="pdfEndDate" class="w-full bg-stone-50 border-2 border-stone-200 focus:border-emerald-700 focus:bg-white rounded-xl px-3.5 py-2.5 text-sm font-bold text-slate-900 outline-none transition">
+                </div>
+
+                <div class="sm:col-span-4">
+                    <button id="downloadPdfBtn" type="button" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-rose-700 hover:bg-rose-600 text-white font-bold text-sm shadow-md transition cursor-pointer">
+                        <i class="fa-solid fa-download"></i>
+                        <span>PDF Çizelgesini İndir</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
         <section class="bg-white rounded-3xl shadow-sm border border-stone-200 overflow-hidden">
             <div class="px-5 sm:px-8 py-5 border-b border-stone-100 bg-stone-50/60">
                 <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">
@@ -225,21 +265,11 @@
             <div class="px-6 py-4 bg-emerald-900 text-white flex items-center justify-between">
                 <div>
                     <h3 class="text-lg font-extrabold"><i class="fa-solid fa-user-shield text-amber-400 mr-2"></i>Admin İçerik & Kullanıcı Yönetimi</h3>
-                    <p class="text-xs text-emerald-200">Okuyucu başlangıç sayfalarını ve kullanıcı şifrelerini Firestore üzerinden yönetin</p>
+                    <p class="text-xs text-emerald-200">Okuyucu adlarını, başlangıç sayfalarını ve kayıtlı telefon numaralarını Firestore üzerinden yönetin</p>
                 </div>
                 <button id="closeAdminModalBtn" type="button" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center cursor-pointer">
                     <i class="fa-solid fa-xmark text-lg"></i>
                 </button>
-            </div>
-
-            <div class="p-4 bg-stone-50 border-b border-stone-200 flex flex-wrap items-center justify-between gap-3">
-                <div class="flex items-center gap-2">
-                    <input type="text" id="newPasswordForAllInput" placeholder="Yeni ortak şifre (örn. Hatim2027!)"
-                        class="bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs font-semibold text-slate-800">
-                    <button id="resetAllPasswordsBtn" type="button" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-emerald-950 text-xs font-bold cursor-pointer">
-                        Tüm Şifreleri Güncelle
-                    </button>
-                </div>
             </div>
 
             <div class="flex-1 overflow-auto">
@@ -247,9 +277,8 @@
                     <thead class="sticky top-0 bg-stone-100 border-b border-stone-200 text-[11px] font-extrabold uppercase text-slate-600">
                         <tr>
                             <th class="py-3 px-4">ID</th>
-                            <th class="py-3 px-4">Okuyucu</th>
-                            <th class="py-3 px-4">Kullanıcı Adı</th>
-                            <th class="py-3 px-4">Şifre</th>
+                            <th class="py-3 px-4">Okuyucu Adı</th>
+                            <th class="py-3 px-4">Telefon No (0'sız)</th>
                             <th class="py-3 px-4">Başlangıç Sayfası</th>
                             <th class="py-3 px-4 text-right">Kaydet</th>
                         </tr>
@@ -265,7 +294,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection, getDocs, writeBatch } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         // 1. Oturum Kontrolü (Giriş yapılmadıysa doğrudan login.html'e yönlendir)
         const rawSession = sessionStorage.getItem("kuran_auth_user");
@@ -300,7 +329,7 @@
         const EXCEL_END_DATE_STR = "2027-12-31";
 
         const FALLBACK_READERS = [
-            { id: 1,  name: "ENES DURNA",        startPage: 429 }, { id: 2,  name: "YUSUF GÜNEŞ",       startPage: 449 },
+            { id: 1,  name: "MEVLÜT GEÇER",      startPage: 429 }, { id: 2,  name: "YUSUF GÜNEŞ",       startPage: 449 },
             { id: 3,  name: "SÜLEYMAN ÜLKÜM",    startPage: 469 }, { id: 4,  name: "MEHMET PANCI",      startPage: 489 },
             { id: 5,  name: "ABDULLATİF YILMAZ", startPage: 509 }, { id: 6,  name: "HASAN GÖRÜR",       startPage: 529 },
             { id: 7,  name: "AHMET TEKİNSOY",    startPage: 549 }, { id: 8,  name: "EDİP ABİ",          startPage: 569 },
@@ -399,11 +428,12 @@
         }
 
         const todayISO = formatDateISO(new Date());
+        const defaultSelectedDate = (todayISO >= BASE_DATE_STR && todayISO <= EXCEL_END_DATE_STR) ? todayISO : "2027-01-01";
         const state = {
             readers: [...FALLBACK_READERS],
             users: [],
             selectedReaderId: isAdmin ? (Number(currentUser.readerId) || 10) : Number(currentUser.readerId),
-            selectedDate: (todayISO >= BASE_DATE_STR && todayISO <= EXCEL_END_DATE_STR) ? todayISO : "2027-01-01",
+            selectedDate: defaultSelectedDate,
             completedRecords: {},
             db: null
         };
@@ -461,6 +491,138 @@
                 console.error("okuma_durumu yazma hatası:", err);
                 showToast(`Kaydedilemedi (${err.code || "hata"}): ${err.message}`, "error");
             }
+        }
+
+        function generateDateRangePDF() {
+            const startStr = document.getElementById("pdfStartDate").value;
+            const endStr = document.getElementById("pdfEndDate").value;
+
+            if (!startStr || !endStr) {
+                showToast("Lütfen başlangıç ve bitiş tarihlerini seçin.", "error");
+                return;
+            }
+
+            const totalDays = diffDays(endStr, startStr) + 1;
+            if (totalDays <= 0) {
+                showToast("Bitiş tarihi başlangıç tarihinden önce olamaz.", "error");
+                return;
+            }
+
+            if (totalDays > 400) {
+                showToast("Tek seferde en fazla 400 günlük çizelge indirebilirsiniz.", "error");
+                return;
+            }
+
+            if (typeof pdfMake === "undefined") {
+                showToast("PDF oluşturucu kütüphane yüklenemedi. İnternet bağlantınızı kontrol edin.", "error");
+                return;
+            }
+
+            const reader = getActiveReader();
+            const startFormatted = formatTurkishShortDate(startStr).datePart;
+            const endFormatted = formatTurkishShortDate(endStr).datePart;
+
+            const tableBody = [
+                [
+                    { text: "Sıra", style: "tableHeader", alignment: "center" },
+                    { text: "Tarih", style: "tableHeader" },
+                    { text: "Gün", style: "tableHeader" },
+                    { text: "Okunacak Sayfalar", style: "tableHeader", alignment: "center" },
+                    { text: "Cüz", style: "tableHeader", alignment: "center" },
+                    { text: "Sure(ler)", style: "tableHeader" },
+                    { text: "Durum", style: "tableHeader", alignment: "center" }
+                ]
+            ];
+
+            for (let i = 0; i < totalDays; i++) {
+                const curDate = addDays(startStr, i);
+                const info = getReadingInfo(reader, curDate);
+                const done = isCompleted(reader.id, curDate);
+                const { datePart, dayPart } = formatTurkishShortDate(curDate);
+                const rowFill = i % 2 === 1 ? "#F8FAFC" : "#FFFFFF";
+
+                tableBody.push([
+                    { text: String(i + 1), alignment: "center", fillColor: rowFill },
+                    { text: datePart, bold: true, fillColor: rowFill },
+                    { text: dayPart.charAt(0).toUpperCase() + dayPart.slice(1), fillColor: rowFill },
+                    { text: `${info.page1} - ${info.page2}. Sayfa`, bold: true, color: "#064E3B", alignment: "center", fillColor: rowFill },
+                    { text: info.juzText, alignment: "center", fillColor: rowFill },
+                    { text: info.surahText, fillColor: rowFill },
+                    {
+                        text: done ? "Okundu" : "Bekliyor",
+                        alignment: "center",
+                        bold: true,
+                        color: done ? "#047857" : "#B45309",
+                        fillColor: rowFill
+                    }
+                ]);
+            }
+
+            const docDefinition = {
+                pageSize: "A4",
+                pageMargins: [32, 36, 32, 36],
+                content: [
+                    {
+                        table: {
+                            widths: ["*"],
+                            body: [[
+                                {
+                                    stack: [
+                                        { text: "2 SAYFALIK KUR'AN-I KERİM OKUMA ÇİZELGESİ", fontSize: 14, bold: true, color: "#FFFFFF" },
+                                        { text: `Okuyucu: ${toUpperTR(reader.name)}   |   Tarih Aralığı: ${startFormatted} - ${endFormatted} (${totalDays} Gün / ${totalDays * 2} Sayfa)`, fontSize: 9.5, color: "#FDE68A", margin: [0, 4, 0, 0] }
+                                    ],
+                                    fillColor: "#064E3B",
+                                    margin: [12, 10, 12, 10]
+                                }
+                            ]]
+                        },
+                        layout: "noBorders",
+                        margin: [0, 0, 0, 14]
+                    },
+                    {
+                        table: {
+                            headerRows: 1,
+                            widths: [26, 62, 52, 85, 58, "*", 48],
+                            body: tableBody
+                        },
+                        layout: {
+                            hLineWidth: (i) => (i === 0 || i === 1) ? 1.2 : 0.5,
+                            vLineWidth: () => 0.5,
+                            hLineColor: (i) => (i === 0 || i === 1) ? "#064E3B" : "#CBD5E1",
+                            vLineColor: () => "#E2E8F0",
+                            paddingLeft: () => 5,
+                            paddingRight: () => 5,
+                            paddingTop: () => 5,
+                            paddingBottom: () => 5
+                        }
+                    }
+                ],
+                footer: (currentPage, pageCount) => ({
+                    text: `Oluşturulma: ${formatTurkishShortDate(formatDateISO(new Date())).datePart}   •   Sayfa ${currentPage} / ${pageCount}`,
+                    alignment: "center",
+                    fontSize: 8,
+                    color: "#64748B",
+                    margin: [0, 10, 0, 0]
+                }),
+                styles: {
+                    tableHeader: {
+                        bold: true,
+                        fontSize: 8.5,
+                        color: "#FFFFFF",
+                        fillColor: "#064E3B"
+                    }
+                },
+                defaultStyle: {
+                    font: "Roboto",
+                    fontSize: 8.5,
+                    color: "#1E293B"
+                }
+            };
+
+            const safeName = toUpperTR(reader.name).replace(/\s+/g, "_");
+            const fileName = `${safeName}_Okuma_Cizelgesi_${startStr}_${endStr}.pdf`;
+            pdfMake.createPdf(docDefinition).download(fileName);
+            showToast("PDF çizelgesi indirildi.");
         }
 
         function renderAll() {
@@ -526,35 +688,81 @@
             tbody.innerHTML = "";
             state.readers.forEach((r) => {
                 const u = state.users.find(x => Number(x.readerId) === r.id) || {
-                    username: `${r.name.toLowerCase().replace(/\s+/g, ".")}`,
-                    password: "Hatim2027!"
+                    username: ""
                 };
                 const tr = document.createElement("tr");
                 tr.innerHTML = `
-                    <td class="py-2.5 px-4 font-bold">${r.id}</td>
-                    <td class="py-2.5 px-4 font-bold text-slate-900">${toUpperTR(r.name)}</td>
-                    <td class="py-2.5 px-4"><input type="text" data-field="username" value="${u.username}" class="border rounded-lg px-2 py-1 text-xs w-36"></td>
-                    <td class="py-2.5 px-4"><input type="text" data-field="password" value="${u.password}" class="border rounded-lg px-2 py-1 text-xs w-28"></td>
-                    <td class="py-2.5 px-4"><input type="number" data-field="startPage" value="${r.startPage}" class="border rounded-lg px-2 py-1 text-xs w-20"></td>
+                    <td class="py-2.5 px-4 font-bold text-slate-600">${r.id}</td>
+                    <td class="py-2.5 px-4">
+                        <input type="text" data-field="name" value="${toUpperTR(r.name)}" placeholder="OKUYUCU ADI"
+                            class="border border-stone-300 focus:border-emerald-700 rounded-lg px-2.5 py-1.5 text-xs font-bold uppercase text-slate-900 w-44 outline-none">
+                    </td>
+                    <td class="py-2.5 px-4">
+                        <input type="tel" maxlength="10" placeholder="5XXXXXXXXX" data-field="username" value="${u.username || ""}"
+                            class="border border-stone-300 focus:border-emerald-700 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-800 w-32 outline-none">
+                    </td>
+                    <td class="py-2.5 px-4">
+                        <input type="number" min="1" max="600" data-field="startPage" value="${r.startPage}"
+                            class="border border-stone-300 focus:border-emerald-700 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-800 w-20 outline-none">
+                    </td>
                     <td class="py-2.5 px-4 text-right">
-                        <button type="button" class="save-row-btn px-3 py-1 rounded-lg bg-emerald-700 text-white text-xs font-bold cursor-pointer">Kaydet</button>
+                        <button type="button" class="save-row-btn px-3.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold transition cursor-pointer">
+                            Kaydet
+                        </button>
                     </td>
                 `;
                 tr.querySelector(".save-row-btn").addEventListener("click", async () => {
+                    const nextName = toUpperTR(tr.querySelector('[data-field="name"]').value.trim());
+                    const nextPhone = tr.querySelector('[data-field="username"]').value.replace(/\D/g, "").replace(/^0+/, "");
+                    const nextStart = Number(tr.querySelector('[data-field="startPage"]').value);
+
+                    if (!nextName) {
+                        showToast("Okuyucu adı boş bırakılamaz.", "error");
+                        return;
+                    }
+                    if (!nextStart || nextStart < 1 || nextStart > 600) {
+                        showToast("Başlangıç sayfası 1 ile 600 arasında olmalıdır.", "error");
+                        return;
+                    }
+
                     try {
-                        const nextUser = tr.querySelector('[data-field="username"]').value.trim().toLowerCase();
-                        const nextPass = tr.querySelector('[data-field="password"]').value;
-                        const nextStart = Number(tr.querySelector('[data-field="startPage"]').value);
-                        await setDoc(doc(state.db, "okuyucular", String(r.id)), { id: r.id, name: r.name, startPage: nextStart }, { merge: true });
+                        await setDoc(doc(state.db, "okuyucular", String(r.id)), {
+                            id: r.id,
+                            name: nextName,
+                            startPage: nextStart
+                        }, { merge: true });
+
                         await setDoc(doc(state.db, "kullanicilar", String(r.id)), {
                             readerId: r.id,
-                            name: r.name,
-                            username: nextUser,
-                            password: nextPass,
+                            name: nextName,
+                            username: nextPhone,
                             role: r.id === 10 ? "admin" : "user",
                             active: true
                         }, { merge: true });
-                        showToast(`${r.name} bilgileri güncellendi.`);
+
+                        // Yerel state'i ve arayüzü anında güncelle
+                        r.name = nextName;
+                        r.startPage = nextStart;
+
+                        const existingUserIdx = state.users.findIndex(x => Number(x.readerId) === r.id);
+                        if (existingUserIdx > -1) {
+                            state.users[existingUserIdx].name = nextName;
+                            state.users[existingUserIdx].username = nextPhone;
+                        } else {
+                            state.users.push({ id: String(r.id), readerId: r.id, name: nextName, username: nextPhone });
+                        }
+
+                        // Eğer giriş yapan admin kendi bilgilerini güncellediyse oturumu da güncelle
+                        if (Number(currentUser.readerId) === r.id) {
+                            currentUser.name = nextName;
+                            if (nextPhone) currentUser.username = nextPhone;
+                            sessionStorage.setItem("kuran_auth_user", JSON.stringify(currentUser));
+                            document.getElementById("loggedInUserLabel").textContent = `${currentUser.name} (${currentUser.username})`;
+                        }
+
+                        populateReaderSelect();
+                        renderAll();
+                        showToast(`${nextName} bilgileri güncellendi.`);
                     } catch (err) {
                         console.error("Admin satır güncelleme hatası:", err);
                         showToast(`Güncellenemedi (${err.code || "hata"}): ${err.message}`, "error");
@@ -644,34 +852,19 @@
             window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, "_blank", "noopener,noreferrer");
         });
 
+        // PDF Tarih Aralığı Varsayılanları (Seçili tarihten itibaren 30 günlük aralık)
+        const pdfStartDate = document.getElementById("pdfStartDate");
+        const pdfEndDate = document.getElementById("pdfEndDate");
+        pdfStartDate.value = state.selectedDate;
+        pdfEndDate.value = addDays(state.selectedDate, 29);
+        document.getElementById("downloadPdfBtn").addEventListener("click", generateDateRangePDF);
+
         const adminModal = document.getElementById("adminModal");
         document.getElementById("openAdminModalBtn").addEventListener("click", () => {
             adminModal.classList.remove("hidden");
             renderAdminTable();
         });
         document.getElementById("closeAdminModalBtn").addEventListener("click", () => adminModal.classList.add("hidden"));
-        document.getElementById("resetAllPasswordsBtn").addEventListener("click", async () => {
-            const newPass = document.getElementById("newPasswordForAllInput").value.trim();
-            if (!newPass) { showToast("Lütfen yeni şifreyi girin.", "error"); return; }
-            try {
-                const batch = writeBatch(state.db);
-                state.readers.forEach((r) => {
-                    batch.set(doc(state.db, "kullanicilar", String(r.id)), {
-                        readerId: r.id,
-                        name: r.name,
-                        username: state.users.find(u => Number(u.readerId) === r.id)?.username || r.name.toLowerCase().replace(/\s+/g, "."),
-                        password: newPass,
-                        role: r.id === 10 ? "admin" : "user",
-                        active: true
-                    }, { merge: true });
-                });
-                await batch.commit();
-                showToast("Tüm kullanıcı şifreleri güncellendi.");
-            } catch (err) {
-                console.error("Toplu şifre güncelleme hatası:", err);
-                showToast(`Şifreler güncellenemedi (${err.code || "hata"}): ${err.message}`, "error");
-            }
-        });
 
         init();
     </script>

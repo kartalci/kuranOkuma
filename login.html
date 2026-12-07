@@ -29,7 +29,7 @@
             </div>
             <div>
                 <h1 class="text-base sm:text-lg font-extrabold tracking-tight">2 Sayfalık Kur'an Okuma Takibi</h1>
-                <p class="text-xs text-emerald-200">İçerik Yönetim & Okuyucu Giriş Ekranı</p>
+                <p class="text-xs text-emerald-200">Okuyucu & Yönetim Giriş Ekranı</p>
             </div>
         </div>
     </header>
@@ -39,49 +39,35 @@
             <div class="p-6 sm:p-8">
                 <div class="text-center mb-6">
                     <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold mb-2">
-                        <i class="fa-solid fa-shield-halved"></i>
-                        <span>GÜVENLİ ERİŞİM</span>
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                        <span>HIZLI ERİŞİM</span>
                     </span>
-                    <h2 class="text-2xl font-extrabold text-slate-900">Hesabınıza Giriş Yapın</h2>
+                    <h2 class="text-2xl font-extrabold text-slate-900">Telefon Numarası ile Giriş</h2>
                     <p class="text-xs sm:text-sm text-slate-500 mt-1">
-                        Okuma çizelgenize erişmek için kullanıcı adınız ve şifrenizle giriş yapın.
+                        Okuma çizelgenize erişmek için sistemde kayıtlı telefon numaranızı <strong>başında 0 olmadan</strong> girin.
                     </p>
                 </div>
 
                 <div id="errorAlert" class="hidden mb-4 p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs sm:text-sm font-semibold flex items-start gap-2.5">
                     <i class="fa-solid fa-circle-exclamation text-rose-600 mt-0.5"></i>
-                    <span id="errorAlertText">Kullanıcı adı veya şifre hatalı.</span>
+                    <span id="errorAlertText">Kayıtlı telefon numarası bulunamadı.</span>
                 </div>
 
-                <form id="loginForm" class="space-y-4">
+                <form id="loginForm" class="space-y-5">
                     <div>
-                        <label for="usernameInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-                            Kullanıcı Adı
+                        <label for="phoneInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                            Telefon Numaranız (Başında 0 Olmadan)
                         </label>
-                        <div class="relative">
-                            <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
-                                <i class="fa-solid fa-user"></i>
+                        <div class="relative flex items-center">
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-500 font-bold text-sm select-none">
+                                <i class="fa-solid fa-phone text-emerald-700 mr-2"></i>+90
                             </span>
-                            <input type="text" id="usernameInput" required autocomplete="username" placeholder="ör. ugur.kartalci"
-                                class="w-full pl-10 pr-4 py-3 rounded-xl bg-stone-50 border-2 border-stone-200 focus:border-emerald-700 focus:bg-white text-sm font-semibold text-slate-900 outline-none transition">
+                            <input type="tel" id="phoneInput" inputmode="numeric" maxlength="10" required autocomplete="tel-national" placeholder="5XX XXX XX XX"
+                                class="w-full pl-20 pr-4 py-3.5 rounded-xl bg-stone-50 border-2 border-stone-200 focus:border-emerald-700 focus:bg-white text-base font-extrabold tracking-wider text-slate-900 outline-none transition">
                         </div>
-                    </div>
-
-                    <div>
-                        <label for="passwordInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-                            Şifre
-                        </label>
-                        <div class="relative">
-                            <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
-                                <i class="fa-solid fa-lock"></i>
-                            </span>
-                            <input type="password" id="passwordInput" required autocomplete="current-password" placeholder="••••••••"
-                                class="w-full pl-10 pr-11 py-3 rounded-xl bg-stone-50 border-2 border-stone-200 focus:border-emerald-700 focus:bg-white text-sm font-semibold text-slate-900 outline-none transition">
-                            <button type="button" id="togglePassBtn" aria-label="Şifreyi Göster"
-                                class="absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-400 hover:text-slate-700">
-                                <i id="togglePassIcon" class="fa-regular fa-eye"></i>
-                            </button>
-                        </div>
+                        <p class="text-[11px] text-slate-500 mt-1.5">
+                            <i class="fa-solid fa-circle-info text-amber-600 mr-1"></i>Örnek: <strong>5321234567</strong> (Şifre gerekmez)
+                        </p>
                     </div>
 
                     <button type="submit" id="loginSubmitBtn"
@@ -91,9 +77,9 @@
                     </button>
                 </form>
 
-                <div class="mt-6 pt-5 border-t border-stone-100 text-xs text-slate-500 space-y-1">
-                    <p><strong class="text-slate-700">Admin Hesabı (ID: 10):</strong> <code class="bg-stone-100 px-1.5 py-0.5 rounded">ugur.kartalci</code></p>
-                    <p><strong class="text-slate-700">Varsayılan Ortak Şifre:</strong> <code class="bg-stone-100 px-1.5 py-0.5 rounded">Hatim2027!</code></p>
+                <div class="mt-6 pt-5 border-t border-stone-100 text-xs text-slate-500 flex items-center gap-2">
+                    <i class="fa-solid fa-shield-halved text-emerald-700"></i>
+                    <span>Sistemde tanımlı 10 haneli cep telefonu numaranız ile doğrudan oturum açabilirsiniz.</span>
                 </div>
             </div>
         </div>
@@ -126,6 +112,7 @@
         }
 
         const loginForm = document.getElementById("loginForm");
+        const phoneInput = document.getElementById("phoneInput");
         const errorAlert = document.getElementById("errorAlert");
         const errorAlertText = document.getElementById("errorAlertText");
         const loginSubmitBtn = document.getElementById("loginSubmitBtn");
@@ -136,23 +123,23 @@
             errorAlert.classList.remove("hidden");
         }
 
-        document.getElementById("togglePassBtn").addEventListener("click", () => {
-            const input = document.getElementById("passwordInput");
-            const icon = document.getElementById("togglePassIcon");
-            const isPass = input.type === "password";
-            input.type = isPass ? "text" : "password";
-            icon.className = isPass ? "fa-regular fa-eye-slash" : "fa-regular fa-eye";
+        // Sadece rakam girişine izin ver ve baştaki 0'ı otomatik temizle
+        phoneInput.addEventListener("input", () => {
+            let digits = phoneInput.value.replace(/\D/g, "");
+            if (digits.startsWith("0")) {
+                digits = digits.replace(/^0+/, "");
+            }
+            phoneInput.value = digits.slice(0, 10);
         });
 
         loginForm.addEventListener("submit", async (e) => {
             e.preventDefault();
             errorAlert.classList.add("hidden");
 
-            const username = document.getElementById("usernameInput").value.trim().toLowerCase();
-            const password = document.getElementById("passwordInput").value;
+            let phone = phoneInput.value.replace(/\D/g, "").replace(/^0+/, "");
 
-            if (!username || !password) {
-                showError("Lütfen kullanıcı adı ve şifrenizi girin.");
+            if (phone.length !== 10) {
+                showError("Lütfen telefon numaranızı başında 0 olmadan 10 hane olacak şekilde girin.");
                 return;
             }
 
@@ -160,36 +147,44 @@
             loginSubmitText.textContent = "Doğrulanıyor...";
 
             try {
-                const q = query(collection(db, "kullanicilar"), where("username", "==", username));
+                // Firestore'daki "kullanicilar" koleksiyonunda "username" alanından telefon numarasını ara
+                const q = query(collection(db, "kullanicilar"), where("username", "==", phone));
                 const snap = await getDocs(q);
 
                 let matchedUser = null;
                 snap.forEach((docSnap) => {
                     const data = docSnap.data();
-                    if (data.active !== false && String(data.password) === password) {
+                    if (data.active !== false) {
                         matchedUser = {
                             docId: docSnap.id,
                             readerId: Number(data.readerId ?? docSnap.id),
-                            name: data.name || username.toUpperCase(),
-                            username: data.username,
+                            name: data.name || phone,
+                            username: String(data.username),
                             role: (Number(data.readerId) === 10 || data.role === "admin") ? "admin" : "user"
                         };
                     }
                 });
 
-                // Firestore'da henüz kullanıcı kaydı yoksa admin yedeği ile kontrol
-                if (!matchedUser && snap.empty && username === "ugur.kartalci" && password === "Hatim2027!") {
-                    matchedUser = {
-                        docId: "10",
-                        readerId: 10,
-                        name: "UĞUR KARTALCI",
-                        username: "ugur.kartalci",
-                        role: "admin"
-                    };
+                // Eğer veritabanında string yerine number olarak kayıtlıysa yedek kontrol
+                if (!matchedUser && snap.empty) {
+                    const qNum = query(collection(db, "kullanicilar"), where("username", "==", Number(phone)));
+                    const snapNum = await getDocs(qNum);
+                    snapNum.forEach((docSnap) => {
+                        const data = docSnap.data();
+                        if (data.active !== false) {
+                            matchedUser = {
+                                docId: docSnap.id,
+                                readerId: Number(data.readerId ?? docSnap.id),
+                                name: data.name || phone,
+                                username: String(data.username),
+                                role: (Number(data.readerId) === 10 || data.role === "admin") ? "admin" : "user"
+                            };
+                        }
+                    });
                 }
 
                 if (!matchedUser) {
-                    showError("Kullanıcı adı veya şifre hatalı.");
+                    showError("Bu telefon numarası sistemde kayıtlı değil veya aktif değil.");
                     loginSubmitBtn.disabled = false;
                     loginSubmitText.textContent = "Giriş Yap";
                     return;
